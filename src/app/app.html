@@ -7,11 +7,11 @@
     <div class="row mb-3">
       <label class="col-sm-2 col-form-label">Name</label>
       <div class="col-sm-10">
-        <input type="text" #name="ngModel" required class="form-control" name="userName" [(ngModel)]="userModel.userName">
+        <input type="text" #name="ngModel" required [class.is-invalid]="name.invalid && name.touched" class="form-control" name="userName" [(ngModel)]="userModel.userName">
       </div>
     </div>
     <!-- {{name.className}} -->
-    {{name.untouched}}
+     <small class="text-danger" [class.d-none]="name.valid || name.untouched">Name is required!</small>
 
     <div class="row mb-3">
       <label class="col-sm-2 col-form-label">Email</label>
@@ -21,10 +21,14 @@
     </div>
 
     <div class="row mb-3">
-      <label class="col-sm-2 col-form-label">Phone</label>
+      <label class="col-sm-2 col-form-label">Phone</label> 
       <div class="col-sm-10">
-        <input type="tel" class="form-control" name="phone" [(ngModel)]="userModel.phone">
+        <input type="tel" #phone="ngModel" required pattern="^\d {10}$" [class.is-invalid]="phone.invalid && phone.touched" class="form-control" name="phone" [(ngModel)]="userModel.phone">
       </div>
+      <!-- <small class="text-danger" [class.d-none]="phone.valid || phone.untouched">Phone number is required and must be 10 digits!</small> -->
+       <div *ngIf = "phone.errors && (phone.invalid && phone.touched)">
+        <!-- <small class="text-danger" *ngIf="phone.errors.required">Phone number is required</small> -->
+       </div>
     </div>
 
     <div class="row mb-3">

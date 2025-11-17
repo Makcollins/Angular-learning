@@ -12,5 +12,5 @@ import { User } from './user';
 export class App {
  public topics = ['Angular','React', 'Vue'];
 
- userModel = new User('Collins', 'mak@gmail.com', 254745083702, '', 'morning', true);
+ userModel = new User('', 'mak@gmail.com', 254745083702, '', 'morning', true);
 }
